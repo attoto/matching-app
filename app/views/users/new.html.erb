@@ -1,0 +1,59 @@
+<h1>新規登録</h1>
+
+<% if @user.errors.any? %>
+  <div>
+    <h2>入力内容に問題があります。</h2>
+    <ul>
+      <% @user.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @user, url: signup_path do |f| %>
+  <div>
+    <%= f.label :nickname, "ニックネーム" %>
+    <%= f.text_field :nickname %>
+  </div>
+
+  <div>
+    <%= f.label :email, "メールアドレス" %>
+    <%= f.email_field :email %>
+  </div>
+
+  <div>
+    <%= f.label :password, "パスワード" %>
+    <%= f.password_field :password %>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation, "パスワード（確認）" %>
+    <%= f.password_field :password_confirmation %>
+  </div>
+
+  <div>
+    <%= f.label :gender, "性別" %>
+    <%= f.select :gender, [["男性", "male"], ["女性", "female"]] %>
+  </div>
+
+  <div>
+    <%= f.label :birthday, "生年月日" %>
+    <%= f.date_field :birthday %>
+  </div>
+
+  <div>
+    <%= f.label :prefecture, "都道府県" %>
+    <%= f.select :prefecture, [
+      "北海道", "東京都", "神奈川県", "埼玉県", "千葉県",
+      "大阪府", "京都府", "福岡県"
+    ] %>
+  </div>
+
+  <div>
+    <%= f.label :introduction, "自己紹介" %>
+    <%= f.text_area :introduction %>
+  </div>
+
+  <%= f.submit "登録する" %>
+<% end %>
