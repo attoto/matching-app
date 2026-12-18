@@ -1,0 +1,31 @@
+<div class="container mt-4">
+  <h1 class="mb-4">プロフィール</h1>
+
+  <div class="card">
+    <div class="card-body">
+      <h2 class="card-title mb-4"><%= @user.nickname %></h2>
+
+      <div class="mb-3">
+        <strong>性別</strong>
+        <p><%= @user.gender %></p>
+      </div>
+
+      <div class="mb-3">
+        <strong>生年月日</strong>
+        <p><%= @user.birthday %></p>
+      </div>
+
+      <div class="mb-3">
+        <strong>居住地</strong>
+        <p><%= @user.prefecture %></p>
+      </div>
+
+      <div class="mb-3">
+        <strong>自己紹介</strong>
+        <p><%= @user.introduction.presence || "自己紹介はありません。" %></p>
+      </div>
+
+      <%= link_to "ユーザー一覧に戻る", users_path, class: "btn btn-outline-secondary" %>
+    </div>
+  </div>
+</div>

@@ -32,7 +32,10 @@
 
     <div class="mb-3">
       <%= f.label :prefecture, "居住地", class: "form-label" %>
-      <%= f.text_field :prefecture, class: "form-control" %>
+      <%= f.select :prefecture,
+          User::PREFECTURES,
+          { include_blank: "選択してください" },
+          { class: "form-select" } %>
     </div>
 
     <div class="mb-3">

@@ -34,7 +34,7 @@
 
   <div>
     <%= f.label :gender, "性別" %>
-    <%= f.select :gender, [["男性", "male"], ["女性", "female"]] %>
+    <%= f.select :gender, [["男性", "男性"], ["女性", "女性"]] %>
   </div>
 
   <div>
@@ -44,10 +44,7 @@
 
   <div>
     <%= f.label :prefecture, "都道府県" %>
-    <%= f.select :prefecture, [
-      "北海道", "東京都", "神奈川県", "埼玉県", "千葉県",
-      "大阪府", "京都府", "福岡県"
-    ] %>
+    <%= f.select :prefecture, User::PREFECTURES %>
   </div>
 
   <div>

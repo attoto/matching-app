@@ -15,3 +15,21 @@ two:
   birthday: 1998-04-20
   prefecture: 大阪府
   introduction: テスト用ユーザー2です。
+
+three:
+  nickname: テストユーザー3
+  email: three@example.com
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  gender: 男性
+  birthday: 1997-08-10
+  prefecture: 東京都
+  introduction: テスト用ユーザー3です。
+
+four:
+  nickname: テストユーザー4
+  email: four@example.com
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  gender: 女性
+  birthday: 2000-03-20
+  prefecture: 千葉県
+  introduction: テスト用ユーザー4です。
