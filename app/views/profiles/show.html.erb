@@ -1,0 +1,36 @@
+<div class="container mt-4">
+  <h1>プロフィール</h1>
+
+  <div class="card mt-3">
+    <div class="card-body">
+      <h2 class="card-title"><%= @user.nickname %></h2>
+
+      <hr>
+
+      <p>
+        <strong>性別：</strong>
+        <%= @user.gender.presence || "未設定" %>
+      </p>
+
+      <p>
+        <strong>生年月日：</strong>
+        <%= @user.birthday&.strftime("%Y年%m月%d日") || "未設定" %>
+      </p>
+
+      <p>
+        <strong>居住地：</strong>
+        <%= @user.prefecture.presence || "未設定" %>
+      </p>
+
+      <p>
+        <strong>自己紹介：</strong>
+      </p>
+
+      <p>
+        <%= simple_format(@user.introduction.presence || "自己紹介はまだありません。") %>
+      </p>
+
+      <%= link_to "プロフィールを編集する", profile_edit_path, class: "btn btn-primary" %>
+    </div>
+  </div>
+</div>
