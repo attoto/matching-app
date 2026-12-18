@@ -1,6 +1,4 @@
 Rails.application.routes.draw do
-  get "profiles/show"
-  get "profiles/edit"
   # トップページ
   root "home#index"
 
@@ -13,7 +11,11 @@ Rails.application.routes.draw do
   post "/login", to: "sessions#create"
   delete "/logout", to: "sessions#destroy"
 
-  # プロフィール
+  # ユーザー検索・詳細
+  get "/users", to: "users#index"
+  get "/users/:id", to: "users#show", as: :user
+
+  # 自分のプロフィール
   get "/profile", to: "profiles#show"
   get "/profile/edit", to: "profiles#edit"
   patch "/profile", to: "profiles#update"

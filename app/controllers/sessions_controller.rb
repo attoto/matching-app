@@ -8,7 +8,7 @@ class SessionsController < ApplicationController
     if user&.authenticate(params[:password])
       reset_session
       session[:user_id] = user.id
-      redirect_to root_path
+      redirect_to users_path
     else
       flash.now[:alert] = "メールアドレスまたはパスワードが正しくありません。"
       render :new, status: :unprocessable_entity

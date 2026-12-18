@@ -16,7 +16,7 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
       password: "password123"
     }
 
-    assert_redirected_to root_url
+    assert_redirected_to users_url
 
     follow_redirect!
 
@@ -57,7 +57,7 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
       password: "password123"
     }
 
-    assert_redirected_to root_url
+    assert_redirected_to users_url
 
     delete logout_url
 
