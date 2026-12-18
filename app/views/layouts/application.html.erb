@@ -24,6 +24,30 @@
   </head>
 
   <body>
-    <%= yield %>
+    <header>
+      <h1><%= link_to "Matching App", root_path %></h1>
+
+      <nav>
+        <% if logged_in? %>
+          <span><%= current_user.nickname %> さん</span>
+          <%= button_to "ログアウト", logout_path, method: :delete %>
+        <% else %>
+          <%= link_to "ログイン", login_path %>
+          <%= link_to "新規登録", signup_path %>
+        <% end %>
+      </nav>
+    </header>
+
+    <main>
+      <% if flash[:notice] %>
+        <p><%= flash[:notice] %></p>
+      <% end %>
+
+      <% if flash[:alert] %>
+        <p><%= flash[:alert] %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
   </body>
 </html>
