@@ -42,4 +42,26 @@ class LikesControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to login_path
   end
+
+  test "相手からもいいねされている場合はマッチングが作成される" do
+    sign_in(users(:one))
+
+    assert_difference("Match.count", 1) do
+      post likes_path, params: { receiver_id: users(:two).id }
+    end
+
+    assert_redirected_to users_path
+    assert_equal "マッチングしました！", flash[:notice]
+  end
+
+  test "相手からいいねされていない場合はマッチングが作成されない" do
+    sign_in(users(:two))
+
+    assert_no_difference("Match.count") do
+      post likes_path, params: { receiver_id: users(:four).id }
+    end
+
+    assert_redirected_to users_path
+    assert_equal "いいねしました。", flash[:notice]
+  end
 end

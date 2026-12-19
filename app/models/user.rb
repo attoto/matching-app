@@ -15,24 +15,41 @@ class User < ApplicationRecord
 
   # 自分が送ったいいね
   has_many :sent_likes,
-          class_name: "Like",
-          foreign_key: "sender_id",
-          dependent: :destroy
+           class_name: "Like",
+           foreign_key: "sender_id",
+           dependent: :destroy
 
   # 自分が受け取ったいいね
   has_many :received_likes,
-          class_name: "Like",
-          foreign_key: "receiver_id",
-          dependent: :destroy
+           class_name: "Like",
+           foreign_key: "receiver_id",
+           dependent: :destroy
+
+  # 自分がuser側として登録されているマッチング
+  has_many :matches,
+           class_name: "Match",
+           foreign_key: "user_id",
+           dependent: :destroy
+
+  # 自分がmatched_user側として登録されているマッチング
+  has_many :matched_matches,
+           class_name: "Match",
+           foreign_key: "matched_user_id",
+           dependent: :destroy
 
   validates :nickname, presence: true
+
   validates :email, presence: true,
                     uniqueness: true,
                     format: { with: URI::MailTo::EMAIL_REGEXP }
+
   validates :gender, presence: true,
-                    inclusion: { in: %w[男性 女性] }
+                     inclusion: { in: %w[男性 女性] }
+
   validates :birthday, presence: true
+
   validates :prefecture, presence: true,
-                        inclusion: { in: PREFECTURES }
+                         inclusion: { in: PREFECTURES }
+
   validates :password, length: { minimum: 8 }, allow_nil: true
 end

@@ -23,6 +23,9 @@ Rails.application.routes.draw do
   # いいね
   resources :likes, only: [ :create, :destroy ]
 
+  # マッチング一覧
+  get "/matches", to: "matches#index", as: :matches
+
   # ヘルスチェック
   get "up" => "rails/health#show", as: :rails_health_check
 end
