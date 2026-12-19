@@ -1,0 +1,9 @@
+one:
+  sender: two
+  receiver: one
+  content: こんにちは！
+
+two:
+  sender: one
+  receiver: two
+  content: こちらこそ、よろしくお願いします！

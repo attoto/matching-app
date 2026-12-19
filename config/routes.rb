@@ -26,6 +26,14 @@ Rails.application.routes.draw do
   # マッチング一覧
   get "/matches", to: "matches#index", as: :matches
 
+  # メッセージ
+  get "/matches/:user_id/messages",
+      to: "messages#index",
+      as: :user_messages
+
+  post "/matches/:user_id/messages",
+       to: "messages#create"
+
   # ヘルスチェック
   get "up" => "rails/health#show", as: :rails_health_check
 end
