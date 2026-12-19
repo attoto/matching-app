@@ -1,0 +1,7 @@
+one:
+  sender: two
+  receiver: one
+
+two:
+  sender: three
+  receiver: four

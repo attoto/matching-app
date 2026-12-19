@@ -13,14 +13,26 @@ class User < ApplicationRecord
 
   has_secure_password
 
+  # 自分が送ったいいね
+  has_many :sent_likes,
+          class_name: "Like",
+          foreign_key: "sender_id",
+          dependent: :destroy
+
+  # 自分が受け取ったいいね
+  has_many :received_likes,
+          class_name: "Like",
+          foreign_key: "receiver_id",
+          dependent: :destroy
+
   validates :nickname, presence: true
   validates :email, presence: true,
                     uniqueness: true,
                     format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :gender, presence: true,
-                      inclusion: { in: %w[男性 女性] }
+                    inclusion: { in: %w[男性 女性] }
   validates :birthday, presence: true
   validates :prefecture, presence: true,
-                          inclusion: { in: PREFECTURES }
+                        inclusion: { in: PREFECTURES }
   validates :password, length: { minimum: 8 }, allow_nil: true
 end

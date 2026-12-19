@@ -10,7 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_17_110611) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_033843) do
+  create_table "likes", force: :cascade do |t|
+    t.integer "sender_id", null: false
+    t.integer "receiver_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["receiver_id"], name: "index_likes_on_receiver_id"
+    t.index ["sender_id", "receiver_id"], name: "index_likes_on_sender_id_and_receiver_id", unique: true
+    t.index ["sender_id"], name: "index_likes_on_sender_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "nickname"
     t.string "email", null: false
@@ -23,4 +33,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_110611) do
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
   end
+
+  add_foreign_key "likes", "users", column: "receiver_id"
+  add_foreign_key "likes", "users", column: "sender_id"
 end

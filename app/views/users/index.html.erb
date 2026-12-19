@@ -39,6 +39,20 @@
               <%= link_to "プロフィールを見る",
                           user_path(user),
                           class: "btn btn-outline-primary" %>
+
+              <% like = @sent_likes_by_receiver_id[user.id] %>
+
+              <% if like %>
+                <%= button_to "いいね済み（取り消す）",
+                              like_path(like),
+                              method: :delete,
+                              class: "btn btn-outline-secondary mt-2" %>
+              <% else %>
+                <%= button_to "いいね",
+                              likes_path(receiver_id: user.id),
+                              method: :post,
+                              class: "btn btn-primary mt-2" %>
+              <% end %>
             </div>
           </div>
         </div>

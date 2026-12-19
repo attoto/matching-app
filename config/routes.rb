@@ -20,6 +20,9 @@ Rails.application.routes.draw do
   get "/profile/edit", to: "profiles#edit"
   patch "/profile", to: "profiles#update"
 
+  # いいね
+  resources :likes, only: [ :create, :destroy ]
+
   # ヘルスチェック
   get "up" => "rails/health#show", as: :rails_health_check
 end
