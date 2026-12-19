@@ -1,0 +1,15 @@
+<h1>マッチング一覧</h1>
+
+<% if @matches.any? %>
+  <ul>
+    <% @matches.each do |match| %>
+      <% matched_user = match.other_user(current_user) %>
+
+      <li>
+        <%= link_to matched_user.nickname, user_path(matched_user) %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>まだマッチングしていません。</p>
+<% end %>

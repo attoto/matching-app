@@ -6,7 +6,15 @@ class LikesController < ApplicationController
     like = current_user.sent_likes.build(receiver: receiver)
 
     if like.save
-      redirect_back fallback_location: users_path, notice: "いいねしました。"
+      match = Match.create_if_mutual!(current_user, receiver)
+
+      notice = if match
+        "マッチングしました！"
+      else
+        "いいねしました。"
+      end
+
+      redirect_back fallback_location: users_path, notice: notice
     else
       redirect_back fallback_location: users_path,
                     alert: like.errors.full_messages.to_sentence

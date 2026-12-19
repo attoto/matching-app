@@ -30,6 +30,7 @@
       <nav>
         <% if logged_in? %>
           <%= link_to "ユーザー検索", users_path %>
+          <%= link_to "マッチング一覧", matches_path %>
           <%= link_to "プロフィール", profile_path %>
 
           <span><%= current_user.nickname %> さん</span>

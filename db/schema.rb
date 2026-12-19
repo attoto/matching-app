@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_19_033843) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_124813) do
   create_table "likes", force: :cascade do |t|
     t.integer "sender_id", null: false
     t.integer "receiver_id", null: false
@@ -19,6 +19,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_033843) do
     t.index ["receiver_id"], name: "index_likes_on_receiver_id"
     t.index ["sender_id", "receiver_id"], name: "index_likes_on_sender_id_and_receiver_id", unique: true
     t.index ["sender_id"], name: "index_likes_on_sender_id"
+  end
+
+  create_table "matches", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "matched_user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["matched_user_id"], name: "index_matches_on_matched_user_id"
+    t.index ["user_id", "matched_user_id"], name: "index_matches_on_user_id_and_matched_user_id", unique: true
+    t.index ["user_id"], name: "index_matches_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -36,4 +46,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_033843) do
 
   add_foreign_key "likes", "users", column: "receiver_id"
   add_foreign_key "likes", "users", column: "sender_id"
+  add_foreign_key "matches", "users"
+  add_foreign_key "matches", "users", column: "matched_user_id"
 end
