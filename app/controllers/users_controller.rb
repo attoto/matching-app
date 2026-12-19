@@ -4,6 +4,7 @@ class UsersController < ApplicationController
   def index
     @users = search_users
     @prefectures = User::PREFECTURES
+    @sent_likes_by_receiver_id = current_user.sent_likes.index_by(&:receiver_id)
   end
 
   def show
