@@ -37,6 +37,18 @@ class User < ApplicationRecord
            foreign_key: "matched_user_id",
            dependent: :destroy
 
+  # 自分が送信したメッセージ
+  has_many :sent_messages,
+           class_name: "Message",
+           foreign_key: "sender_id",
+           dependent: :destroy
+
+  # 自分が受信したメッセージ
+  has_many :received_messages,
+           class_name: "Message",
+           foreign_key: "receiver_id",
+           dependent: :destroy
+
   validates :nickname, presence: true
 
   validates :email, presence: true,

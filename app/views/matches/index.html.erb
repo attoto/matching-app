@@ -7,6 +7,9 @@
 
       <li>
         <%= link_to matched_user.nickname, user_path(matched_user) %>
+
+        <%= link_to "メッセージ",
+                    user_messages_path(matched_user) %>
       </li>
     <% end %>
   </ul>

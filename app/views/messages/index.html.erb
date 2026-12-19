@@ -1,0 +1,34 @@
+<h1><%= @matched_user.nickname %> さんとのメッセージ</h1>
+
+<div>
+  <% if @messages.any? %>
+    <% @messages.each do |message| %>
+      <div>
+        <strong><%= message.sender.nickname %></strong>
+        <p><%= message.content %></p>
+        <small><%= l(message.created_at, format: :short) %></small>
+      </div>
+      <hr>
+    <% end %>
+  <% else %>
+    <p>まだメッセージはありません。</p>
+  <% end %>
+</div>
+
+<hr>
+
+<%= form_with model: @message,
+              url: user_messages_path(@matched_user) do |form| %>
+  <div>
+    <%= form.label :content, "メッセージ" %>
+    <%= form.text_area :content %>
+  </div>
+
+  <div>
+    <%= form.submit "送信" %>
+  </div>
+<% end %>
+
+<p>
+  <%= link_to "マッチング一覧に戻る", matches_path %>
+</p>
