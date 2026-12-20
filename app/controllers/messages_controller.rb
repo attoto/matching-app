@@ -19,7 +19,7 @@ class MessagesController < ApplicationController
   def create
     @message = current_user.sent_messages.build(
       receiver: @matched_user,
-      content: params[:message][:content]
+      content: message_params[:content]
     )
 
     if @message.save
@@ -55,5 +55,10 @@ class MessagesController < ApplicationController
       redirect_to matches_path,
                   alert: "マッチングした相手とだけメッセージできます。"
     end
+  end
+
+  # 受け取るメッセージの項目を制限
+  def message_params
+    params.require(:message).permit(:content)
   end
 end
