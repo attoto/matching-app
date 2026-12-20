@@ -67,4 +67,21 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to login_url
   end
+
+  # ログイン後にユーザーが認証済みになること
+  test "ログインするとユーザーが認証済みになること" do
+    user = users(:one)
+
+    post login_url, params: {
+      email: user.email,
+      password: "password123"
+    }
+
+    assert_redirected_to users_url
+
+    follow_redirect!
+
+    assert_response :success
+    assert_select "header", text: /#{user.nickname} さん/
+  end
 end

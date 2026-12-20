@@ -64,4 +64,15 @@ class LikesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to users_path
     assert_equal "いいねしました。", flash[:notice]
   end
+
+  # 存在しないユーザーIDを指定した場合、404になること
+  test "存在しないユーザーにいいねしようとすると404になる" do
+    sign_in(users(:two))
+
+    assert_no_difference("Like.count") do
+      post likes_path, params: { receiver_id: 999999 }
+    end
+
+    assert_response :not_found
+  end
 end
