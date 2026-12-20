@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_19_201543) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_122551) do
   create_table "likes", force: :cascade do |t|
     t.integer "sender_id", null: false
     t.integer "receiver_id", null: false
@@ -37,17 +37,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_201543) do
     t.text "content", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["receiver_id", "sender_id", "created_at"], name: "index_messages_on_receiver_sender_created_at"
     t.index ["receiver_id"], name: "index_messages_on_receiver_id"
+    t.index ["sender_id", "receiver_id", "created_at"], name: "index_messages_on_sender_receiver_created_at"
     t.index ["sender_id"], name: "index_messages_on_sender_id"
   end
 
   create_table "users", force: :cascade do |t|
-    t.string "nickname"
+    t.string "nickname", null: false
     t.string "email", null: false
-    t.string "password_digest"
-    t.string "gender"
-    t.date "birthday"
-    t.string "prefecture"
+    t.string "password_digest", null: false
+    t.string "gender", null: false
+    t.date "birthday", null: false
+    t.string "prefecture", null: false
     t.text "introduction"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
