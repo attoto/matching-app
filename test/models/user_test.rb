@@ -159,4 +159,13 @@ class UserTest < ActiveSupport::TestCase
 
     assert_not user.valid?
   end
+
+  # パスワードが平文ではなくハッシュ化されて保存されること
+  test "password is stored as a hash instead of plain text" do
+    user = users(:one)
+
+    assert_not_equal "password123", user.password_digest
+    assert user.authenticate("password123")
+    assert_not user.authenticate("wrong-password")
+  end
 end

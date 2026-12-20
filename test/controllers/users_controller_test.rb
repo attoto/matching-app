@@ -167,4 +167,13 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :not_found
   end
+
+  # 存在しないユーザーIDを指定した場合、404になること
+  test "should return not found for nonexistent user" do
+    sign_in(users(:two))
+
+    get user_path(id: 999999)
+
+    assert_response :not_found
+  end
 end
